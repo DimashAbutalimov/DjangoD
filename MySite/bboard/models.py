@@ -11,5 +11,15 @@ class Bb(models.Model):
         verbose_name_plural = 'Объявления'
         verbose_name = 'Объявление'
         ordering = ['-published']
+    rubric = models.ForeignKey('Rubric', null=True,
+                                   on_delete=models.PROTECT,
+                                   verbose_name='Рубрика')
+class Rubric(models.Model):
+    name = models.CharField(max_length=20, db_index=True,
+        verbose_name='Название')
+class Meta:
+    verbose_name_plural = 'Рубрики'
+    verbose_name = 'Рубрика'
+    ordering = ['name']
 
 # Create your models here.
